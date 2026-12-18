@@ -16,7 +16,7 @@ is provided separately from the already-published ZIP.
 3. Start your simulator and load the aircraft.
 4. Open `MS747 MCP Router.exe`.
 5. Select the simulator mode if it is not selected automatically.
-6. Upload firmware if the router asks for it.
+6. Upload firmware if the router asks for it. If the panel does not answer, the router asks you to unplug the MCP panel USB cable and plug it back in, then uploads only to the port that reappeared (if you picked a COM port, plug it back into the same socket).
 7. Use Manual Sync if the panel does not immediately match the aircraft.
 
 ## Hardware Test
@@ -24,6 +24,8 @@ is provided separately from the already-published ZIP.
 Open `HARDWARE TEST` after setup, after transport, or whenever a switch or knob feels unreliable.
 
 Encoder rotation now requires your confirmation. Turn each knob both directions, watch the counts rise, then click Confirm. Encoder push switches must be detected three times and then advance automatically.
+
+The window shows a panel picture with the item to test outlined in yellow. During knob steps the picture's display shows a test value and a graph shows the CW/CCW clicks of the last 10 seconds; nothing is sent to the simulator. Without the picture the test works the same with text only.
 
 ## Adjusting Knob Response
 
