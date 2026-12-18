@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.23 - unreleased (release prepared 2026-12-18)
+
+### New
+
+- **Firmware upload: re-plug to confirm the panel.** If the MCP panel does not answer, the router asks you to unplug the MCP panel USB cable and plug it back in. It uploads only to the port that reappeared and never to other USB devices.
+- **Hardware Test picture.** Hardware Test shows a picture of the panel with the item to test outlined, a test value on the display during knob steps, and a click graph. Nothing is sent to the simulator. Without the picture the test works with text only as before.
+- **Preparation for upcoming MCP panel hardware.** No change for current panels.
+
+### Fixes
+
+- **Safer firmware upload.** The upload goes only to the MCP panel that answered or that you re-plugged. It stops if that port disappears or changes.
+- **Panel search.** While it looks for the panel, the router no longer opens USB serial devices of other types, such as adapters of other simulator hardware.
+- **Stability.** A damaged line from the panel or a failing background task no longer stops the router. PMDG knob values from a previous connection are no longer reused.
+
+### Update Instructions
+
+- Use **Update now** as usual. The router asks before it uploads firmware.
+
 ## v1.2.22 - 2026-11-12
 
 ### New
