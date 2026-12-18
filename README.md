@@ -16,7 +16,7 @@ Stable direct download link for website buttons:
 
 Current direct ZIP download:
 
-[MS747_MCP_Router_v1.2.22.zip](https://github.com/msaerodev/ms747-mcp-router/releases/download/v1.2.22/MS747_MCP_Router_v1.2.22.zip) (Windows) · [MS747_MCP_Router_v1.2.22_mac.zip](https://github.com/msaerodev/ms747-mcp-router/releases/download/v1.2.22/MS747_MCP_Router_v1.2.22_mac.zip) (macOS)
+[MS747_MCP_Router_v1.2.23.zip](https://github.com/msaerodev/ms747-mcp-router/releases/download/v1.2.23/MS747_MCP_Router_v1.2.23.zip) (Windows) · [MS747_MCP_Router_v1.2.23_mac.zip](https://github.com/msaerodev/ms747-mcp-router/releases/download/v1.2.23/MS747_MCP_Router_v1.2.23_mac.zip) (macOS)
 
 [Changelog and known limitations](CHANGELOG.md)
 
@@ -33,7 +33,7 @@ The router also runs on macOS (Apple Silicon and Intel, macOS 11 or later) with 
 1. Download [MS747_MCP_Router_mac_latest.zip](https://github.com/msaerodev/ms747-mcp-router/releases/latest/download/MS747_MCP_Router_mac_latest.zip) (about 26 MB) and open it.
 2. Drag **MS747 MCP Router** into your **Applications** folder.
 3. The app is not signed by Apple. The first time, **right-click (or Control-click) the app and choose Open**, then **Open** again. If macOS says it "cannot be opened", go to **System Settings > Privacy & Security** and click **Open Anyway**.
-4. Connect the MCP panel by USB. macOS includes the CH340 USB driver, so nothing else needs to be installed.
+4. Connect the MCP panel by USB. macOS includes the USB driver for the MCP panel, so nothing else needs to be installed.
 5. Start PSX, then the router, and select the PSX host/port as on Windows.
 
 Hide to Background hides the window; click the router's Dock icon to bring it back.
@@ -141,7 +141,7 @@ The **Debug & Options** tab is for maintenance, firmware, updates, MSFS support 
 
 - **Enable Switch Mismatch Monitor**: Enables mismatch warnings when physical switch positions and simulator states disagree.
 - **Show Simulator <-> Router traffic**: Shows simulator communication messages in the system log.
-- **Show Router <-> Arduino traffic**: Shows MCP hardware communication messages in the system log.
+- **Show Router <-> MCP panel traffic**: Shows MCP hardware communication messages in the system log.
 - **Trace PMDG end-to-end I/O**: Shows PMDG input, command, output, and panel update flow.
 - **Show Initial Sync details**: Shows detailed startup and Manual Sync messages.
 
@@ -163,13 +163,15 @@ After an update, upload firmware if the router asks for it. The router keeps the
 
 ### Firmware
 
-- **Upload Port**: Selects the COM port used for firmware upload.
+- **Upload Port**: Selects the COM port used for firmware upload. **AUTO** uploads to the port where the MCP panel answered. If the panel does not answer (for example, its firmware is broken), the router asks you to **unplug the MCP panel USB cable and plug it back in**. It finds the panel from that change, shows "MCP panel found on COMx." and uploads only to that port. If the panel is not plugged in when you click **Update Firmware**, the same window waits for you to plug it in. If you picked a specific COM port, the cable you unplug and plug back in must be the one on that port; plug it back into the same USB socket. If a different USB device is on the port you picked by the time you click **Update Firmware**, nothing is uploaded: press **Refresh** and select the port again. The upload never goes to a port that is not an MCP panel USB interface, and it stops if the panel's port disappears or changes during the upload. If the panel's port disappears even for a moment before or during the upload, the upload stops and you start it again. Note: while it looks for the panel in the background, the router may briefly open an unidentified USB serial port of the same type up to 3 times each time it is plugged in, and again after you close the re-plug window without an upload.
 - **Refresh**: Refreshes the list of available COM ports.
-- **Upload Firmware**: Uploads the matching firmware to the MCP panel.
-- **Install / Reinstall CH340 Driver**: Installs the USB serial driver used by many MCP boards.
+- **Update Firmware**: Uploads the matching firmware to the MCP panel. The confirmation names the panel's COM port. Firmware is only sent to the MCP panel that is connected and answering; while it is connected, another USB serial device cannot be chosen.
+- **Install / Reinstall USB Driver**: Installs the USB driver for the MCP panel.
 - **Allow Through Windows Firewall**: Adds Windows firewall permission for router network communication.
 
-Do not unplug the panel during firmware upload. If upload fails, reconnect the panel, refresh the port list, select the correct port if needed, and retry.
+Do not unplug the panel during firmware upload. If upload fails, reconnect the panel, refresh the port list, select the correct port if needed, and retry. If the panel's port changes or another device appears on it during the upload, the router stops with "MCP panel not found" or "The MCP panel USB device changed during the update" instead of writing to that device, and it does not retry on that device. While the router is closing it does not start an upload or another upload attempt. If you picked a port in the Upload Port list and another USB device took that port before you pressed Update Firmware, nothing is uploaded: press Refresh, select the MCP panel port again, and retry.
+
+**Firmware recovery**: if the panel does not respond (for example after a failed upload), **Update Firmware** asks you to **unplug the MCP panel USB cable and plug it back in**. The router finds the panel from that change, shows "MCP panel found on COMx." and uploads only to that port. Unplug and re-plug only the MCP panel; if the window says "More than one USB device changed" or "MCP panel not detected", click **Try Again**. If no MCP panel is plugged in at all, the window starts at "Plug the MCP panel USB cable back in." If you picked a port in **Upload Port**, the panel must come back on that port; otherwise the window asks you to try again. Other USB serial devices (simulator hardware, adapters) are never offered, are not opened or reset during this step, and are not opened again and again while the router searches for the panel.
 
 ### MSFS WASM Bridge
 
@@ -236,6 +238,8 @@ In **Encoder Advanced**, select the knob and record exactly 120 consecutive clic
 ### Hardware Test
 
 The Hardware Test walks through the panel in a controlled order and asks you to confirm what the physical hardware does.
+
+The test window shows a picture of the panel. The item to test is outlined in blinking yellow, and an icon shows what to do (press, toggle ON/OFF, or rotate CW/CCW). For lights it shows the lit lamps or backlight so you can compare them with the real panel. During a knob rotation step the picture's display shows a test value (IAS 100-399 or MACH .400-.950 after SEL, HDG 000-359, ALT 0-50000 ft, V/S in fpm with sign), and a small graph shows the CW and CCW counts and the clicks of the last 10 seconds. These test values are never sent to the simulator. If the picture cannot be shown, the window works the same way with text only.
 
 - **Buttons**: Press the requested button. Most buttons pass automatically when detected.
 - **Toggle switches**: Move the requested switch clearly through its expected position.
@@ -373,14 +377,14 @@ With the aircraft powered, **LT TEST** lights the annunciators and shows a test 
 
 ### The MCP panel is not detected
 
-- If the status line says "NOT CONNECTED (COMx in use by another program)", or the console shows `PermissionError(13, 'Access is denied')`, another program already has the panel's COM port open -- most often a second copy of the router (check the system tray and Task Manager for `MS747_MCP_Router.exe`, including a copy from before an update or from another folder). Close it, or any Arduino IDE / serial monitor, and the router connects on its own. Only one program can use the port at a time. Newer versions refuse to start a second router copy and tell you so.
+- If the status line says "NOT CONNECTED (COMx in use by another program)", or the console shows `PermissionError(13, 'Access is denied')`, another program already has the panel's COM port open -- most often a second copy of the router (check the system tray and Task Manager for `MS747_MCP_Router.exe`, including a copy from before an update or from another folder). Close it, or any serial monitor or other panel software, and the router connects on its own. Only one program can use the port at a time. Newer versions refuse to start a second router copy and tell you so.
 - Check the USB cable.
 - Try a different USB port.
 - Avoid unreliable or unpowered USB hubs.
 - Close other programs that may be using the panel.
 - Restart the router.
 - Reconnect the panel and wait a few seconds.
-- Install or reinstall the CH340 driver if the router recommends it.
+- Install or reinstall the USB driver if the router recommends it.
 
 ### Buttons work but displays do not
 
@@ -435,7 +439,7 @@ Do not edit presets manually for this problem.
 
 - Reconnect the panel.
 - Click **Refresh** in the firmware port area.
-- Select the correct upload port.
+- Select the correct upload port. If the router shows **Unplug the MCP panel USB cable.**, unplug only the MCP panel, then plug it back in when asked. Leave other USB devices alone during this step. Unplug the panel first and wait for **Plug the MCP panel USB cable back in.** before you plug it back in; plugging another device in before the panel is unplugged stops the check. If it says **More than one USB device changed**, **MCP panel not detected**, **A USB device was plugged in before the MCP panel was unplugged**, **The USB port list could not be read** or **The MCP panel was disconnected before the update started**, click **Try Again**.
 - Close other apps that may use the panel.
 - Try the firmware upload again.
 
