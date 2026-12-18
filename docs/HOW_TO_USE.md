@@ -84,6 +84,19 @@ Recommended process:
 
 If upload fails, unplug the panel, plug it in again, select the correct COM port if needed, and retry.
 
+If you picked a COM port and a different USB device is on that port when you click **Update Firmware**, the router says **The USB device on COMx changed after the port was selected.** and uploads nothing. Press **Refresh**, select the port again and retry.
+
+### Recovery: the panel does not answer
+
+If the panel's firmware is missing or broken, the router cannot see the panel answering. It then identifies the panel by a USB re-plug instead of asking you to pick a port:
+
+1. Click **Update Firmware**.
+2. When the window says **Unplug the MCP panel USB cable.**, unplug only the MCP panel's USB cable.
+3. Wait until it says **Plug the MCP panel USB cable back in.**, then plug it back in. If you left the port on **AUTO**, any USB socket works. If you picked a COM port, use the same socket so the panel comes back on that port. If the panel was already unplugged when you started, the window goes straight to this step.
+4. The window shows **MCP panel found on COMx.** and the upload starts on that port only. Keep the cable in: if the panel disappears before the upload starts, the window says **The MCP panel was disconnected before the update started. Please try again.**
+
+Do not plug or unplug other USB devices during these steps, and unplug the panel before plugging anything in. If you see **More than one USB device changed. Please try again.**, **MCP panel not detected. Please try again.**, **A USB device was plugged in before the MCP panel was unplugged.** or **The USB port list could not be read. Please try again.**, click **Try Again**. While this window is open the router does not open any port; the firmware upload goes only to the panel that was re-plugged, and it stops if that port disappears (even for a moment) or changes. Outside this window, the router's background panel search may briefly open an unidentified USB serial port of the same chip type up to 3 times each time that device is plugged in, and again after you close this window without an upload.
+
 ## Choosing a Simulator
 
 The router can work with different simulator modes. Use the simulator selection area in the app to choose what you are flying.
@@ -143,6 +156,15 @@ Open the router and click `HARDWARE TEST`.
 
 The test walks through the panel in a fixed order. Follow the instruction shown at the top of the test window.
 
+The window also shows a picture of the panel:
+
+- The item to test is outlined in blinking yellow and the rest of the panel is darkened.
+- An icon next to it shows what to do: press, toggle ON/OFF, or rotate CW/CCW.
+- A short instruction is shown under the picture.
+- When a button passes, a green check appears briefly.
+
+If the picture cannot be shown, the test works the same way with text only.
+
 ### Buttons and Switches
 
 Most pushbuttons pass automatically when the router detects the correct press.
@@ -195,6 +217,10 @@ When prompted:
 4. If the count misses turns, jumps, or only works at certain angles, inspect the knob or soldering.
 5. Click Confirm only when the count looks reliable.
 
+The display in the picture shows a test value that follows the knob: IAS 100-399 (press SEL to switch to MACH .400-.950), HDG 000-359 (359 is followed by 000), ALT 0-50000 ft in 100 ft steps, and V/S in fpm with a + or - sign. These values exist only in the test window and are never sent to the simulator.
+
+Under the picture, two bars show the CW and CCW counts and a timeline shows the clicks of the last 10 seconds (CW up, CCW down). Gaps while you turn steadily, or clicks in the wrong direction, point to a contact or soldering problem.
+
 This manual confirmation is intentional. It helps catch intermittent contact problems that may pass a one-click automatic test.
 
 ### Lights and Displays
@@ -202,6 +228,8 @@ This manual confirmation is intentional. It helps catch intermittent contact pro
 Backlights, annunciators, and segment displays require visual confirmation.
 
 When the test lights something, look at the actual panel and click Confirm if it looks correct. Use Skip only if you intentionally want to move past that item.
+
+The picture shows how the lit panel should look: the backlight, every annunciator lamp in green or amber, or 8.8.8. in the display being tested. For the orange backlight step the picture shows the white backlight, so check the colour on the real panel.
 
 ## Normal Flying Workflow
 
