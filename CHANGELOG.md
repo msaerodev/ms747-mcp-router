@@ -1,6 +1,20 @@
 # Changelog
 
-## v1.2.23 - unreleased (release prepared 2026-12-18)
+## v1.2.24 - unreleased (release prepared 2026-12-20)
+
+### New
+
+- **Hardware Test: knob push feedback.** The push count of a knob shows a short pressed effect, and during a knob test the matching display window lights up like in the picture.
+
+### Improvements
+
+- **Panel connection log.** When the panel stops answering, the log line now carries more information, which helps support find the cause. Large bursts of display updates are merged so the panel's keep-alive answer is less likely to be delayed.
+
+### Update Instructions
+
+- Use **Update now** as usual.
+
+## v1.2.23 - 2026-12-18
 
 ### New
 
