@@ -16,7 +16,7 @@ Stable direct download link for website buttons:
 
 Current direct ZIP download:
 
-[MS747_MCP_Router_v1.2.23.zip](https://github.com/msaerodev/ms747-mcp-router/releases/download/v1.2.23/MS747_MCP_Router_v1.2.23.zip) (Windows) · [MS747_MCP_Router_v1.2.23_mac.zip](https://github.com/msaerodev/ms747-mcp-router/releases/download/v1.2.23/MS747_MCP_Router_v1.2.23_mac.zip) (macOS)
+[MS747_MCP_Router_v1.2.24.zip](https://github.com/msaerodev/ms747-mcp-router/releases/download/v1.2.24/MS747_MCP_Router_v1.2.24.zip) (Windows) · [MS747_MCP_Router_v1.2.24_mac.zip](https://github.com/msaerodev/ms747-mcp-router/releases/download/v1.2.24/MS747_MCP_Router_v1.2.24_mac.zip) (macOS)
 
 [Changelog and known limitations](CHANGELOG.md)
 
